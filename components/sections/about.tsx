@@ -1,8 +1,13 @@
+"use client"
+
+import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Code, Database, Brain, Zap, Sparkles, ArrowRight } from "lucide-react"
+import { SecretaryDialog } from "@/components/ai/secretary-dialog"
 
 export function About() {
+  const [openSecretary, setOpenSecretary] = useState(false)
   const highlights = [
     {
       icon: Code,
@@ -78,6 +83,15 @@ export function About() {
                 <ArrowRight className="h-4 w-4 ml-2" />
               </a>
             </Button>
+
+            <Button
+              size="lg"
+              variant="secondary"
+              className="bg-white text-foreground hover:bg-white/90 shadow"
+              onClick={() => setOpenSecretary(true)}
+            >
+              Chat with AI Secretary
+            </Button>
           </div>
         </div>
 
@@ -120,6 +134,7 @@ export function About() {
           </div>
         </div>
       </div>
+      <SecretaryDialog open={openSecretary} onOpenChange={setOpenSecretary} />
     </section>
   )
 }
